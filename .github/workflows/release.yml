@@ -1,6 +1,6 @@
 name: release
 
-# Regera o rnetonetmono a partir do Cascadia Mono variável, confere que as fontes do repositório
+# Regera o rnetonetcascadia a partir do Cascadia Mono variável, confere que as fontes do repositório
 # são exatamente o que o pipeline produz, roda o validador e publica um release datado com o zip.
 # Versão = data do build no horário da Bahia: v2026.12.05; um segundo release no mesmo dia vira .2, .3...
 
@@ -10,7 +10,7 @@ on:
     paths:
       - sources/**
       - pipeline/**
-      - rnetonetmono/**
+      - rnetonetcascadia/**
       - .github/workflows/release.yml
   workflow_dispatch:
 
@@ -36,7 +36,7 @@ jobs:
         run: uv run pipeline/build.py
 
       - name: Fontes do repositório iguais ao build
-        run: git diff --exit-code --stat -- rnetonetmono
+        run: git diff --exit-code --stat -- rnetonetcascadia
 
       - name: Valida
         run: uv run pipeline/validate.py
@@ -54,9 +54,9 @@ jobs:
 
       - name: Zip (só fontes e licença)
         run: |
-          dir="rnetonetmono-${{ steps.version.outputs.version }}"
+          dir="rnetonetcascadia-${{ steps.version.outputs.version }}"
           mkdir "$dir"
-          cp rnetonetmono/*.ttf "$dir"/
+          cp rnetonetcascadia/*.ttf "$dir"/
           cp sources/LICENSE "$dir"/   # a licença tem de acompanhar as fontes
           (cd "$dir" && sha256sum *.ttf > SHA256SUMS)
           zip -r "$dir.zip" "$dir"
@@ -67,9 +67,9 @@ jobs:
         with:
           tag_name: v${{ steps.version.outputs.version }}
           target_commitish: ${{ github.sha }}
-          name: rnetonetmono ${{ steps.version.outputs.version }} (Cascadia Mono ${{ steps.version.outputs.cascadia }})
+          name: rnetonetcascadia ${{ steps.version.outputs.version }} (Cascadia Mono ${{ steps.version.outputs.cascadia }})
           make_latest: true
-          files: rnetonetmono-${{ steps.version.outputs.version }}.zip
+          files: rnetonetcascadia-${{ steps.version.outputs.version }}.zip
           body: |
             Cascadia Mono ${{ steps.version.outputs.cascadia }} variável, instanciado com o hinting VTT da
             Microsoft: Regular = wght 325, Bold = wght 375, com itálicos, e zero cortado

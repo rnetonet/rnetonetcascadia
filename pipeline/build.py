@@ -2,7 +2,7 @@
 # requires-python = ">=3.12"
 # dependencies = ["fonttools==4.67.0"]
 # ///
-"""Gera a família estática `rnetonetmono`, a partir do Cascadia Mono variável.
+"""Gera a família estática `rnetonetcascadia`, a partir do Cascadia Mono variável.
 
 Quatro arquivos (Regular, Italic, Bold, Bold Italic), instanciados da fonte variável do Cascadia
 Mono em `sources/`:
@@ -26,7 +26,7 @@ programa, mesmo sem suporte a recursos OpenType, e tudo o que aponta para `zero`
 
 Fora isso, só metadados mudam:
 - nomes: família (1), estilo (2), ID único (3), nome completo (4) e PostScript (6) passam a ser
-  do rnetonetmono; a versão (5), o copyright (0), designer, fabricante e URLs (8, 9, 11, 12) e a
+  do rnetonetcascadia; a versão (5), o copyright (0), designer, fabricante e URLs (8, 9, 11, 12) e a
   licença (13, 14) ficam; saem a marca registrada da Microsoft (7), a família tipográfica e os
   rótulos de eixos e instâncias (16, 17, 25 e 256+ que nenhum recurso usa), que não valem
   mais num estático. A licença reserva o nome "Cascadia Code", que não aparece em nenhum nome;
@@ -53,7 +53,8 @@ from fontTools.varLib import instancer
 REPO = pathlib.Path(__file__).resolve().parents[1]
 SRC_DIR = REPO / "sources"
 SOURCES = {False: "CascadiaMono.ttf", True: "CascadiaMonoItalic.ttf"}  # itálico?
-FAMILIES = {"rnetonetmono": (325, 375)}  # família: (peso de origem do Regular, do Bold)
+# família: (peso de origem do Regular, do Bold)
+FAMILIES = {"rnetonetcascadia": (325, 375)}
 FROZEN_FEATURES = ("ss19",)  # conjuntos estilísticos ligados de fábrica
 EMPTIED_FEATURES = ("ss19", "zero")  # passariam a desfazer a troca
 KEPT_NAMES = (0, 5, 8, 9, 11, 12, 13, 14)
