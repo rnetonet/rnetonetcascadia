@@ -72,7 +72,7 @@ jobs:
           files: rnetonetmono-${{ steps.version.outputs.version }}.zip
           body: |
             Cascadia Mono ${{ steps.version.outputs.cascadia }} variável, instanciado com o hinting VTT da
-            Microsoft: Regular = SemiLight (350), Bold = Regular (400), com itálicos, e zero cortado
+            Microsoft: Regular = wght 325, Bold = wght 375, com itálicos, e zero cortado
             (ss19) de fábrica. Licença: SIL OFL 1.1 com nome reservado "Cascadia Code" (`LICENSE` no zip).
 
             Commit: ${{ github.sha }}

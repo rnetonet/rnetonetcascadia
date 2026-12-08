@@ -5,9 +5,10 @@
 """Gera a família estática `rnetonetmono`, a partir do Cascadia Mono variável.
 
 Quatro arquivos (Regular, Italic, Bold, Bold Italic), instanciados da fonte variável do Cascadia
-Mono em `sources/` em pesos que a Microsoft nomeia:
+Mono em `sources/`:
 
-    Regular = SemiLight (wght 350)      Bold = Regular (wght 400)
+    Regular = wght 325 (entre Light 300 e SemiLight 350)
+    Bold    = wght 375 (entre SemiLight 350 e Regular 400)
 
 Os itálicos saem de `CascadiaMonoItalic.ttf` nos mesmos pesos. O zero cortado (ss19) vem ligado.
 
@@ -52,7 +53,7 @@ from fontTools.varLib import instancer
 REPO = pathlib.Path(__file__).resolve().parents[1]
 SRC_DIR = REPO / "sources"
 SOURCES = {False: "CascadiaMono.ttf", True: "CascadiaMonoItalic.ttf"}  # itálico?
-FAMILIES = {"rnetonetmono": (350, 400)}  # família: (peso de origem do Regular, do Bold)
+FAMILIES = {"rnetonetmono": (325, 375)}  # família: (peso de origem do Regular, do Bold)
 FROZEN_FEATURES = ("ss19",)  # conjuntos estilísticos ligados de fábrica
 EMPTIED_FEATURES = ("ss19", "zero")  # passariam a desfazer a troca
 KEPT_NAMES = (0, 5, 8, 9, 11, 12, 13, 14)
