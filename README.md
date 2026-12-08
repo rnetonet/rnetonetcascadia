@@ -6,8 +6,8 @@ cortado de fábrica. Nenhum contorno é redesenhado e nenhum hinting é refeito.
 
 | rnetonetmono | Cascadia Mono |
 |---|---|
-| Regular / Italic | SemiLight (wght 350) |
-| Bold / Bold Italic | Regular (wght 400) |
+| Regular / Italic | wght 325 (entre Light 300 e SemiLight 350) |
+| Bold / Bold Italic | wght 375 (entre SemiLight 350 e Regular 400) |
 
 ```
 sources/        Cascadia Mono variável (normal e itálico) e licença (ver sources/SOURCES.md)
@@ -24,8 +24,9 @@ Os quatro `.ttf` de `rnetonetmono/` são o produto final, também publicados em 
 
 - **Instancia a variável, não usa as estáticas do zip.** O hinting da fonte variável foi feito pela
   Microsoft no VTT; as estáticas que ela distribui usam ttfautohint. O programa de hinting é o mesmo
-  em todos os pesos e só os valores de controle (`cvt `) variam; o instanciador aplica a variação
-  dos contornos e dos valores de controle no peso exato.
+  em todos os pesos e só os valores de controle (`cvt `) variam, ajustados à mão nos pesos 200, 400 e
+  700 e interpolados nos demais; o instanciador aplica a variação dos contornos e dos valores de
+  controle no peso exato.
 - **Liga o zero cortado (ss19) de fábrica.** Os glifos `zero` e `zero.zero` trocam de lugar
   (contorno, hinting e largura juntos), então o zero cortado é o padrão em qualquer programa,
   mesmo sem suporte a recursos OpenType. O ss19 e o recurso `zero` ficam vazios.
